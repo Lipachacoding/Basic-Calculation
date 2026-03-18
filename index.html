@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<htm lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="withd=device-width, initial-scale=1.0">
+        <title>Basic Calculator</title>
+        
+        <style>
+            body{
+                background-color:aqua;
+                font-family: Arial, Helvetica, sans-serif;
+                text-align: center;
+                margin-top: 50px;
+            }
+
+            h1{
+                color:black;
+                font-size: 4rem;
+            }
+
+            .calculator {
+                background: #fff;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 0 10px;
+                display:inline-block;
+                text-align: left;
+            }
+
+            .calculator input{
+                display: block;
+                margin: 12px 0px;
+                padding: 15px;
+                font-size: 1rem;
+                width: calc(100% - 22px);
+            }
+
+            .buttons {
+                text-align: center;
+            }
+
+            button {
+                margin: 8px;
+                padding: 10px 20px;
+                font-size: 20px;
+                border: none;
+                border-radius: 5px;
+                background-color: rgb(123, 120, 120);
+                cursor: pointer;
+                color:#fff
+            }
+
+            button:hover{
+                background-color: rgb(117, 117, 229);
+            }
+
+            #result {
+                font-size: 40px;
+                margin-top: 20px;
+                font-weight: bold;
+                color: #222
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>Basic Calculator </h1>
+        <div class="calculator">
+            <input type="number" id="number1" placeholder="Enter First Number">
+            <input type="number" id="number2" placeholder="Enter Second Number">
+            <br>
+
+            <div class="buttons">
+                <button onclick="calculate('add')">Add</button>
+                <button onclick="calculate('subtract')">Subtract</button>
+                <button onclick="calculate('multiply')">Multiply</button>
+                <button onclick="calculate('divide')">Divide</button>
+            </div>
+
+            <div id="result"></div>
+
+        </div>
+        <script>
+            function calculate(operation) {
+
+                //Retrieve and Parse Input Values
+                const number1 = parseFloat(document.getElementById("number1").value);
+                const number2 = parseFloat(document.getElementById("number2").value);
+
+                let result;
+
+                //Check validity of Input Values
+                if (isNaN(number1) || isNaN(number2)) {
+                    result = "Please enter valid numbers";
+                } else {
+
+                    switch (operation) {
+                        case 'add':
+                            result = `${number1} + ${number2} = ${number1 + number2}`;
+                            break;
+                        
+                        case 'subtract':
+                            result = `${number1} - ${number2} = ${number1 - number2}`;
+                            break;
+
+                        case 'multiply':
+                            result = `${number1} * ${number2} = ${number1 * number2}`;
+                            break;
+
+                        case 'divide':
+                            if (number2 === 0) {
+                                result = "Division by zero is not allowed.";
+                            } else {
+
+                                result = `${number1} / ${number2} = ${number1 / number2}`;
+                            }
+                            break;
+
+                        default:
+                            result = "Invalid operation";
+                    }
+                }   
+                
+                //Update the Result Display
+                document.getElementById("result").innerText = result;
+            }
+        </script>
+    </body>
+</html>
